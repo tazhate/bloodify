@@ -2,7 +2,7 @@ name: Linux
 
 on:
   push:
-    branches: [linux]
+    branches: [linux, feat/linux]
   pull_request:
     branches: [main, linux]
   workflow_dispatch:
@@ -46,7 +46,13 @@ jobs:
         run: |
           version=$(sed -n 's/.*version=\([0-9.]*\).*/\1/p' app/bloodify/build.sh | head -1)
           name=Bloodify-$version-linux-x86_64.tar.gz
-          mkdir -p out/release
+          sudo apt-get install -y patchelf
+          dir=out/bloodify-linux
+          mkdir -p out/release "$dir/lib"
+          cp /usr/local/lib/libwgpu_native.so "$dir/lib/"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/gfx-rs/wgpu-native/v29.0.1.1/LICENSE.MIT -o "$dir/lib/LICENSE.wgpu-native"
+          patchelf --set-rpath "\$ORIGIN/lib" "$dir/bloodify"
+          ldd "$dir/bloodify" | grep -F '/bloodify-linux/lib/libwgpu_native.so'
           tar -czf "out/release/$name" -C out bloodify-linux
           cd out/release && sha256sum "$name" > "$name.sha256"
       - uses: actions/upload-artifact@v7

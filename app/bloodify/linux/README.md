@@ -10,6 +10,16 @@ The same app as on the Mac, with the parts that belong to the system written ane
 | `soloist/linux` | runs Spotify's Soloist |
 | `visuals/linux` | the visuals, with WebGPU on Vulkan |
 
+## Run the Ubuntu 24.04 x86-64 build
+
+Download `Bloodify-linux-x86_64` from the Linux workflow on `feat/linux`, unzip it and run these commands inside the extracted folder. Keep `lib/` and `fonts/` beside the executable: the archive includes wgpu-native.
+
+```sh
+sha256sum -c Bloodify-*-linux-x86_64.tar.gz.sha256
+tar -xzf Bloodify-*-linux-x86_64.tar.gz
+./bloodify-linux/bloodify
+```
+
 ## What it needs
 
 x86-64, Wayland or X11, a Vulkan driver, PipeWire with WirePlumber, and [wgpu-native](https://github.com/gfx-rs/wgpu-native) 29. `zenity` or `kdialog` chooses folders; `wl-clipboard`, `xclip` or `xsel` copies.
